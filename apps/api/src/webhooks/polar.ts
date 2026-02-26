@@ -104,6 +104,16 @@ export async function polarWebhook(
           })
           .execute();
 
+        // Clear cleanupAt on any previous subscriptions for this account
+        // to prevent scheduled vault deletion when the user resubscribes
+        await db
+          .updateTable("Subscription")
+          .set({ cleanupAt: null })
+          .where("accountId", "=", accountId)
+          .where("id", "!=", subscriptionId)
+          .where("cleanupAt", "is not", null)
+          .execute();
+
         c.executionCtx.waitUntil(
           (async () => {
             await logsnag({
