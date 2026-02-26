@@ -1,17 +1,21 @@
 import { useUpdateAccountForm } from "@desktop/hooks/forms/use-update-account-form";
 import { useAccountSettingsDialog } from "@desktop/hooks/state/use-account-settings-dialog";
+import { useDeleteAccountDialog } from "@desktop/hooks/state/use-delete-account-dialog";
 import { useAppTranslation } from "@hooks/use-app-translation";
 import { useStore } from "@tanstack/react-form";
+import { Button } from "@ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogTitle,
 } from "@ui/dialog";
+import { Separator } from "@ui/separator";
 
 export function AccountSettingsDialog() {
   const { t } = useAppTranslation("settings.account");
   const { isOpen, setIsOpen } = useAccountSettingsDialog();
+  const { openDeleteAccountDialog } = useDeleteAccountDialog();
 
   const form = useUpdateAccountForm();
   const isDirty = useStore(form.store, () => form.state.isDirty);
@@ -62,6 +66,26 @@ export function AccountSettingsDialog() {
             <form.Submit disabled={!isDirty}>{t("submit")}</form.Submit>
           </form.AppForm>
         </form>
+        <Separator className="my-2" />
+        <div className="flex flex-col gap-2">
+          <div>
+            <p className="text-sm font-medium">{t("delete.title")}</p>
+            <p className="text-muted-foreground text-xs">
+              {t("delete.description")}
+            </p>
+          </div>
+          <Button
+            variant="destructive"
+            size="sm"
+            className="w-fit"
+            onClick={() => {
+              setIsOpen(false);
+              openDeleteAccountDialog();
+            }}
+          >
+            {t("delete.button")}
+          </Button>
+        </div>
       </DialogContent>
     </Dialog>
   );
