@@ -1,3 +1,4 @@
+import { DeleteAccountDialog } from "@desktop/components/dialogs/delete-account";
 import { AccountSettingsDialog } from "@desktop/components/dialogs/settings/account";
 import { PreferencesSettingsDialog } from "@desktop/components/dialogs/settings/preferences";
 
@@ -6,6 +7,7 @@ export function SettingsDialogs() {
     <>
       <AccountSettingsDialog />
       <PreferencesSettingsDialog />
+      <DeleteAccountDialog />
     </>
   );
 }

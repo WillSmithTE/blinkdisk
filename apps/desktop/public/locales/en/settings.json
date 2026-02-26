@@ -3,7 +3,18 @@
     "title": "Account",
     "description": "Update your account settings.",
     "submit": "Update account",
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "delete": {
+      "title": "Delete account",
+      "description": "Permanently delete your account and all associated data.",
+      "button": "Delete account"
+    },
+    "deleteDialog": {
+      "title": "Delete account",
+      "description": "Are you sure you want to delete your account? This will permanently remove all your data, including vaults, backups, and settings. This action cannot be undone.",
+      "cancel": "Cancel",
+      "continue": "Delete account"
+    }
   },
   "preferences": {
     "title": "Preferences",
